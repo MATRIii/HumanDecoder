@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.MainPage"
+             Title="Dekoder PESEL"
+             >
+<ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="DescLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="20"/>
+                <Setter Property="WidthRequest" Value="300"/>
+                <Setter Property="Margin" Value="4"/>
+                <Setter Property="Padding" Value="2"/>
+                <Setter Property="TextColor" Value="{StaticResource Magenta }"/>
+            </Style>
+            <Style x:Key="DataLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="20"/>
+                <Setter Property="WidthRequest" Value="380"/>
+                <Setter Property="Margin" Value="4"/>
+                <Setter Property="Padding" Value="2"/>
+                <Setter Property="TextColor" Value="{StaticResource OffBlack}"/>
+            </Style>
+        </ResourceDictionary>
+</ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout>
+            <HorizontalStackLayout>
+                <Label Text="Płeć:" Style="{StaticResource DescLabel}"/>
+                <Label Text="{Binding Plec}" Style="{StaticResource DataLabel}"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout>
+                <Label Text="Data urodzenia:" Style="{StaticResource DescLabel}"/>
+                <Label Text="{Binding Data}" Style="{StaticResource DataLabel}"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout>
+                <Label Text="Wiek:" Style="{StaticResource DescLabel}"/>
+                <Label Text="{Binding Wiek}" Style="{StaticResource DataLabel}"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout>
+                <Label Text="Do urodzin pozostało:" Style="{StaticResource DescLabel}"/>
+                <Label Text="{Binding Dourodzin}" Style="{StaticResource DataLabel}"/>
+            </HorizontalStackLayout>
+            <Label FontSize="20" Margin="20">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Podany pesel " FontSize="30" FontAttributes="Bold"/>
+                        <Span Text="{Binding Czy_poprawny}" FontSize="30" FontAttributes="Bold"/>
+                        <Span Text=" jest poprawny" FontSize="30" FontAttributes="Bold"/>
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+            <HorizontalStackLayout>
+                <Button Text="Dekoduj" Command="{Binding dekodujCommand}" Margin="20"/>
+                <Entry Text="{Binding Pesel}" Margin="20" WidthRequest="400"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

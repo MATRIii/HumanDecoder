@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.EnkoderPage"
+             Title="Generuj PESEL"
+             xmlns:local="clr-namespace:MauiApp1">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="DescLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="20"/>
+                <Setter Property="WidthRequest" Value="300"/>
+                <Setter Property="Margin" Value="4"/>
+                <Setter Property="Padding" Value="2"/>
+                <Setter Property="TextColor" Value="{StaticResource Magenta}"/>
+            </Style>
+            <Style x:Key="DataLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="20"/>
+                <Setter Property="WidthRequest" Value="380"/>
+                <Setter Property="Margin" Value="4"/>
+                <Setter Property="Padding" Value="2"/>
+                <Setter Property="TextColor" Value="{StaticResource OffBlack}"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <VerticalStackLayout>
+        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+            <Label Text="Data urodzin" Style="{StaticResource DataLabel}" ></Label>
+            <DatePicker Date="{Binding Data}" Margin="20"/>
+            <Label Text="Data urodzin" Style="{StaticResource DataLabel}"></Label>
+            <Picker SelectedItem="{Binding Plec}" Margin="20">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type local:Sex}">
+                        <local:Sex>Meżczyzna</local:Sex>
+                        <local:Sex>Kobieta</local:Sex>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+            <Border Margin="20">
+                <VerticalStackLayout>
+                    <Label Margin="20" Text="Wygenrowany PESEL:" Style="{StaticResource DataLabel}"></Label>
+                    <Label Margin="20" Text="{Binding Pesel}" Style="{StaticResource DescLabel}"></Label>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+        <VerticalStackLayout>
+            <HorizontalStackLayout>
+                <Button Margin="10" Text="Generuj PESEL" Command="{Binding kodujCommand}"/>
+                <Button Margin="10" Text="Kopiuj do schowka" Command="{Binding kopiujCommand}"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>
